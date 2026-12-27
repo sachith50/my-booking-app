@@ -12,9 +12,38 @@
 
 ---
 
+## Engineering overview
+
+**[Visit the website](https://my-booking-app-liard.vercel.app/)**
+
+- **Frontend:** React, React Router, Framer Motion, responsive UI and Axios.
+- **Backend:** Node.js, Express, JSON request handling, CORS and Nodemailer.
+- **Enquiries:** The server's `POST /api/enquiry` route validates required contact fields and sends the enquiry by email. This is an enquiry workflow, not a payment or confirmed-booking engine.
+- **Repository:** [client](client/) contains the frontend; [server](server/) contains the API.
+
+### Run locally
+
+```bash
+git clone https://github.com/sachith50/my-booking-app.git
+cd my-booking-app
+cd client && npm ci && npm start
+```
+
+In a second terminal, from the repository root:
+
+```bash
+cd server
+npm ci
+npm run dev
+```
+
+For the server's real email flow, configure your own local `.env` with `EMAIL_USER`, `EMAIL_PASS`, and (optionally) `PORT`; never commit credentials. The server defaults to port 5000. The frontend provides `npm run build` and `npm test`. The current server package does not provide an automated backend test suite.
+
+---
+
 ## 🌱 About the Project
 
-**JSK Farmstay** is a frontend web project created to showcase a private, nature-oriented villa and its surrounding experience.
+**JSK Farmstay** is a web application created to showcase a private, nature-oriented villa and its surrounding experience.
 
 Instead of building a conventional property-listing website, the project focuses on **visual storytelling** — allowing visitors to understand the atmosphere, architecture, accommodation, amenities, and philosophy of the property through an immersive digital experience.
 
@@ -207,3 +236,5 @@ Food
 Nature
       ↓
 Experience
+
+```
